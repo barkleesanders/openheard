@@ -76,16 +76,14 @@ export async function ensureDemoWorkspace(db: Db) {
     .values({ id: DEMO_ADMIN_ID, name: DEMO_ADMIN_NAME, email: DEMO_ADMIN_EMAIL, emailVerified: true, role: "member" })
     .onConflictDoUpdate({ target: schema.user.id, set: { name: DEMO_ADMIN_NAME } });
   // Email and password, so the route can sign in through better-auth's own
-  // public API rather than minting a session by hand. "local:credential" is
-  // better-auth's issuer for its built-in email provider. Hashing is slow, so
-  // it happens once at provisioning and never on the entry path.
+  // public API rather than minting a session by hand. Hashing is slow, so it
+  // happens once at provisioning and never on the entry path.
   const [credential] = await db.select({ id: schema.account.id }).from(schema.account).where(eq(schema.account.id, `${DEMO_ADMIN_ID}-credential`)).limit(1);
   if (!credential) {
     await db
       .insert(schema.account)
       .values({
         id: `${DEMO_ADMIN_ID}-credential`,
-        issuer: "local:credential",
         accountId: DEMO_ADMIN_ID,
         providerId: "credential",
         userId: DEMO_ADMIN_ID,
