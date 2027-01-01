@@ -1,0 +1,12 @@
+{
+  "hard_limit_seconds": 60,
+  "slow_threshold": 10,
+  "build_command": "bun run build",
+  "typecheck_command": "bun run check-types",
+  "nightly_globs": [
+    "test/e2e/**",
+    "tests/e2e/**",
+    "**/*e2e*",
+    "**/*slow*"
+  ]
+}
