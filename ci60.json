@@ -8,5 +8,16 @@
     "tests/e2e/**",
     "**/*e2e*",
     "**/*slow*"
-  ]
+  ],
+  "database": {
+    "enabled": true,
+    "hard_limit_seconds": 60,
+    "waivers": [
+      {
+        "file": "packages/db/migrations/0011_drop_account_issuer.sql",
+        "rule": "migration-drop",
+        "reason": "historical applied migration before DB-leg adoption 2027-01-01; file+rule waiver only, new migrations unwaived"
+      }
+    ]
+  }
 }
