@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "apps/web/src/functions/admin.ts": 8,
+    "apps/web/src/functions/changelog.ts": 1,
+    "apps/web/src/functions/posts.ts": 19,
+    "apps/web/src/functions/workspace.ts": 1,
+    "apps/web/src/lib/api-actions.ts": 6,
+    "apps/web/src/lib/demo-db.ts": 1,
+    "apps/web/src/lib/session.ts": 1,
+    "apps/web/src/routes/sitemap[.]xml.ts": 1,
+    "packages/db/src/schema/auth.ts": 6,
+    "packages/db/src/schema/feedback.ts": 2
+  },
+  "method": "static query sites per query file (ci60/count-queries.py)"
+}

@@ -18,6 +18,10 @@
         "rule": "migration-drop",
         "reason": "historical applied migration before DB-leg adoption 2027-01-01; file+rule waiver only, new migrations unwaived"
       }
-    ]
+    ],
+    "query_counts_file": "ci60/query-counts.json",
+    "query_counts_baseline": "ci60/query-counts.baseline.json",
+    "query_counts_command": "python3 ci60/count-queries.py",
+    "query_count_max_increase": 0
   }
 }
